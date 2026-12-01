@@ -96,6 +96,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
 .section-sub { font-size: 19px; color: var(--muted); margin: 0 0 30px; text-align: center; }
 
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
+.lesson.nofiles .thumb { color: #aeaeb2; }
+.lesson.nofiles .count { color: #aeaeb2; }
+.lesson.nofiles .more { color: var(--muted); }
+.badge.LINK { background: #ececf0; color: var(--ink); direction: rtl; }
+.back { text-align: center; margin-top: 30px; }
 .grid.single { grid-template-columns: minmax(0, 420px); justify-content: center; }
 .lesson {
   display: flex; flex-direction: column; overflow: hidden;
@@ -104,7 +109,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--blue); outline-
   transition: transform .4s var(--ease), box-shadow .4s var(--ease);
 }
 .lesson:hover { transform: scale(1.015); box-shadow: 2px 8px 26px rgba(0, 0, 0, .12); }
-.lesson .thumb { aspect-ratio: 16 / 10; background: var(--bg-alt) center / cover no-repeat; display: grid; place-items: center; color: var(--blue); }
+.lesson .thumb { aspect-ratio: 16 / 9; background: var(--bg-alt) center / cover no-repeat; display: grid; place-items: center; color: var(--blue); }
 .lesson .thumb svg { width: 56px; height: 56px; }
 .lesson .body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 6px; }
 .lesson .num { color: var(--orange); font-size: 13px; font-weight: 700; margin: 0; }

@@ -17,7 +17,11 @@
 3. מעדכנים את `currentLesson` למספר השיעור החדש.
 4. `git push` – Vercel מפרסם את השינוי אוטומטית.
 
-אייקונים זמינים לשדה `icon`: `palette`, `slides`, `search`, `book`, `shield`, `megaphone`, `spark`, `file`.
+אייקונים זמינים לשדה `icon`: `palette`, `slides`, `search`, `book`, `shield`, `megaphone`, `spark`, `file`, `edit`, `chat`, `folder`, `layers`, `mail`, `briefcase`, `check`, `list`.
+
+קובץ שנפתח בדפדפן במקום לרדת (למשל עמוד קישורים) מקבל `"open": true`.
+
+שיעור בלי קבצים: `"groups": []`.
 
 ## הרצה מקומית
 

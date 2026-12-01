@@ -9,12 +9,21 @@ const ICONS = {
   spark: '<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
   file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/>',
   download: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16Z"/><path d="m13.5 6.5 4 4"/>',
+  chat: '<path d="M4 5h16v11H9l-5 4Z"/>',
+  folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+  briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>',
+  check: '<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
 };
 const svg = (name) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ICONS.file}</svg>`;
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const countFiles = (l) => (l.groups || []).reduce((n, g) => n + (g.files || []).length, 0);
-const filesLabel = (n) => (n === 1 ? "קובץ אחד להורדה" : `${n} קבצים להורדה`);
+const filesLabel = (n) => (n === 0 ? "אין קבצים להורדה" : n === 1 ? "קובץ אחד להורדה" : `${n} קבצים להורדה`);
 
 async function load() {
   const res = await fetch("data/lessons.json", { cache: "no-cache" });
@@ -65,16 +74,16 @@ function renderHome(data, root) {
     </section>
     <section class="section wrap" id="lessons">
       <h2 class="section-title">כל השיעורים</h2>
-      <p class="section-sub">${lessons.length === 1 ? "השיעורים הבאים יתווספו כאן אחרי כל מפגש." : "בוחרים שיעור ומורידים את הקבצים."}</p>
+      <p class="section-sub">${lessons.length} מפגשים עד כה. בוחרים שיעור ומורידים את הקבצים.</p>
       <div class="grid${lessons.length === 1 ? " single" : ""}">
         ${lessons.map((l) => `
-          <a class="lesson" href="lesson.html?id=${l.id}">
+          <a class="lesson${countFiles(l) ? "" : " nofiles"}" href="lesson.html?id=${l.id}">
             <span class="thumb"${l.cardImage ? ` style="background-image:url('${esc(l.cardImage)}')"` : ""}>${l.cardImage ? "" : svg(l.icon)}</span>
             <span class="body">
               <p class="num">מפגש ${l.id}</p>
               <h3>${esc(l.title)}</h3>
               <p class="count">${filesLabel(countFiles(l))}</p>
-              <span class="more">לקבצים ${chev}</span>
+              <span class="more">${countFiles(l) ? "לקבצים" : "לעמוד השיעור"} ${chev}</span>
             </span>
           </a>`).join("")}
       </div>
@@ -90,10 +99,10 @@ function renderLesson(data, root) {
   }
   document.title = `מפגש ${l.id} · ${l.title} · ${data.course.title}`;
   const file = (f) => `
-    <a class="file" href="${esc(f.path)}" download="${esc(f.download || "")}">
-      <span class="badge ${esc(f.type)}">${esc(f.type)}</span>
+    <a class="file" href="${esc(f.path)}" ${f.open ? 'target="_blank" rel="noopener"' : `download="${esc(f.download || "")}"`}>
+      <span class="badge ${f.open ? "LINK" : esc(f.type)}">${esc(f.type)}</span>
       <span class="txt"><p class="name">${esc(f.name)}</p><p class="desc">${esc(f.desc)}</p></span>
-      <span class="dl">${svg("download")} הורדה <small>${esc(f.size || "")}</small></span>
+      <span class="dl">${svg(f.open ? "link" : "download")} ${f.open ? "פתיחה" : "הורדה"} <small>${esc(f.size || "")}</small></span>
     </a>`;
   root.innerHTML = `
     <section class="lesson-hero wrap">
@@ -104,8 +113,9 @@ function renderLesson(data, root) {
       ${l.downloadAll ? `<div class="cta rise d3"><a class="btn" href="${esc(l.downloadAll.path)}" download="${esc(l.downloadAll.download || "")}">${svg("download")} הורדת כל הקבצים <small>${esc(l.downloadAll.size || "")}</small></a></div>` : ""}
     </section>
     <div class="wrap">
-      ${(l.groups || []).map((g) => `<h2 class="group-title">${esc(g.title)}</h2><div class="files">${(g.files || []).map(file).join("")}</div>`).join("") || `<p class="empty">עדיין אין קבצים לשיעור הזה.</p>`}
-      <p class="note">מסמכי התרגול בדיוניים ונכתבו לצורך הקורס. הם אינם מסמכים רשמיים.</p>
+      ${(l.groups || []).map((g) => `<h2 class="group-title">${esc(g.title)}</h2><div class="files">${(g.files || []).map(file).join("")}</div>`).join("") || `<p class="empty">לשיעור הזה אין קבצים להורדה.</p>`}
+      ${countFiles(l) ? `<p class="note">מסמכי התרגול שמסומנים כבדיוניים נכתבו לצורך הקורס. הם אינם מסמכים רשמיים.</p>` : ""}
+      <p class="back"><a class="more" href="./#lessons">לכל השיעורים</a></p>
     </div>`;
 }
 
