@@ -249,7 +249,7 @@
       "downloadAll": {
         "path": "files/15/lesson-15-all.zip",
         "download": "מפגש 15 - כל הקבצים.zip",
-        "size": "0.3MB"
+        "size": "1.5MB"
       },
       "groups": [
         {
@@ -325,6 +325,19 @@
               "download": "04 - תוכן להודעה לתושבים.docx",
               "type": "DOCX",
               "size": "12KB"
+            }
+          ]
+        },
+        {
+          "title": "חומרי עזר",
+          "files": [
+            {
+              "name": "מצגת לדוגמה: אורות בעיר, חנוכה ביבנה 2026",
+              "desc": "מצגת בדיונית של 7 שקפים, לתרגול בלבד",
+              "path": "files/15/06-hanukkah-sample-deck.pptx",
+              "download": "אורות בעיר - חנוכה ביבנה 2026 (מצגת לתרגול).pptx",
+              "type": "PPTX",
+              "size": "1.3MB"
             }
           ]
         }
