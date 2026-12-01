@@ -1,8 +1,9 @@
 {
   "course": {
     "title": "כוכבית",
-    "subtitle": "חומרי הקורס וקבצים להורדה, שיעור אחרי שיעור",
-    "lecturer": "לאון נוח"
+    "subtitle": "דפי תרגול וקבצים להורדה. שיעור אחרי שיעור.",
+    "lecturer": "לאון נוח",
+    "tagline": "כל חומרי הקורס, במקום אחד."
   },
   "currentLesson": 15,
   "lessons": [
@@ -14,22 +15,9 @@
       "downloadAll": {
         "path": "files/15/lesson-15-all.zip",
         "download": "מפגש 15 - כל הקבצים.zip",
-        "size": "2.6MB"
+        "size": "0.3MB"
       },
       "groups": [
-        {
-          "title": "המצגת",
-          "files": [
-            {
-              "name": "מצגת המפגש",
-              "desc": "כל 41 השקפים של המפגש, לקריאה חוזרת",
-              "path": "files/15/15-presentation.pdf",
-              "download": "מפגש 15 - Canva ועיצוב שמשרת מסר.pdf",
-              "type": "PDF",
-              "size": "2.8MB"
-            }
-          ]
-        },
         {
           "title": "דף תרגול",
           "files": [
@@ -106,7 +94,9 @@
             }
           ]
         }
-      ]
+      ],
+      "heroImage": "assets/lessons/15-hero.jpg",
+      "cardImage": "assets/lessons/15-card.jpg"
     }
   ]
 }
