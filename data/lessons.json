@@ -1,0 +1,112 @@
+{
+  "course": {
+    "title": "כוכבית",
+    "subtitle": "חומרי הקורס וקבצים להורדה, שיעור אחרי שיעור",
+    "lecturer": "לאון נוח"
+  },
+  "currentLesson": 15,
+  "lessons": [
+    {
+      "id": 15,
+      "title": "Canva ועיצוב שמשרת מסר",
+      "summary": "חמישה עקרונות עיצוב, ייבוא המצגת ל-Canva, ערכת מותג, ותבנית חזותית לשימוש חוזר.",
+      "icon": "palette",
+      "downloadAll": {
+        "path": "files/15/lesson-15-all.zip",
+        "download": "מפגש 15 - כל הקבצים.zip",
+        "size": "2.6MB"
+      },
+      "groups": [
+        {
+          "title": "המצגת",
+          "files": [
+            {
+              "name": "מצגת המפגש",
+              "desc": "כל 41 השקפים של המפגש, לקריאה חוזרת",
+              "path": "files/15/15-presentation.pdf",
+              "download": "מפגש 15 - Canva ועיצוב שמשרת מסר.pdf",
+              "type": "PDF",
+              "size": "2.8MB"
+            }
+          ]
+        },
+        {
+          "title": "דף תרגול",
+          "files": [
+            {
+              "name": "דף תרגול למשתתף",
+              "desc": "שלושת התרגילים, חמש השאלות לכל שקף, בקשות ל-Canva AI ומשימה לבית",
+              "path": "files/15/05-worksheet.docx",
+              "download": "05 - דף תרגול למשתתף - מפגש 15.docx",
+              "type": "DOCX",
+              "size": "14KB"
+            }
+          ]
+        },
+        {
+          "title": "תרגיל 1 · מייבאים ומשדרגים",
+          "files": [
+            {
+              "name": "מצגת ״לפני״",
+              "desc": "מצגת בדיונית לשדרוג ב-Canva, למי שאין מצגת ממפגש 14",
+              "path": "files/15/01-before-deck.pptx",
+              "download": "01 - מצגת לפני - לשדרוג ב-Canva.pptx",
+              "type": "PPTX",
+              "size": "112KB"
+            }
+          ]
+        },
+        {
+          "title": "תרגיל 2 · ערכת מותג",
+          "files": [
+            {
+              "name": "דף מותג לתרגול",
+              "desc": "המותג הבדיוני ״יחד בקהילה״: צבעים, גופנים וקול המותג",
+              "path": "files/15/02-brand-sheet.pdf",
+              "download": "02 - דף מותג לתרגול - יחד בקהילה.pdf",
+              "type": "PDF",
+              "size": "82KB"
+            },
+            {
+              "name": "דף מותג לתרגול (Word)",
+              "desc": "אותו דף, בגרסה לעריכה",
+              "path": "files/15/02-brand-sheet.docx",
+              "download": "02 - דף מותג לתרגול - יחד בקהילה.docx",
+              "type": "DOCX",
+              "size": "32KB"
+            },
+            {
+              "name": "לוגו לתרגול, לרקע בהיר",
+              "desc": "קובץ PNG עם רקע שקוף",
+              "path": "files/15/03-logo-light.png",
+              "download": "03 - לוגו לתרגול - לרקע בהיר.png",
+              "type": "PNG",
+              "size": "28KB"
+            },
+            {
+              "name": "לוגו לתרגול, לרקע כהה",
+              "desc": "קובץ PNG עם רקע שקוף",
+              "path": "files/15/03-logo-dark.png",
+              "download": "03 - לוגו לתרגול - לרקע כהה.png",
+              "type": "PNG",
+              "size": "27KB"
+            }
+          ]
+        },
+        {
+          "title": "תרגיל 3 · תבנית והודעה",
+          "files": [
+            {
+              "name": "תוכן להודעה לתושבים",
+              "desc": "חומר גלם בדיוני להודעה בדף A4, בתבנית שבניתם",
+              "path": "files/15/04-notice-content.docx",
+              "download": "04 - תוכן להודעה לתושבים.docx",
+              "type": "DOCX",
+              "size": "12KB"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
