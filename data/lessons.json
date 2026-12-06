@@ -5,7 +5,7 @@
     "lecturer": "לאון נוח",
     "tagline": "כל חומרי הקורס, במקום אחד."
   },
-  "currentLesson": 15,
+  "currentLesson": 16,
   "lessons": [
     {
       "id": 1,
@@ -344,6 +344,81 @@
       ],
       "heroImage": "assets/lessons/15-hero.jpg",
       "cardImage": "assets/lessons/15-card.jpg"
+    },
+    {
+      "id": 16,
+      "title": "תוכן שיווקי ונוכחות דיגיטלית",
+      "summary": "כרטיס קהל ומשפט מסר, כתיבת פוסטים עם AI והתאמה לערוצים, ותוכנית תוכן שבועית מוכנה לפרסום.",
+      "icon": "megaphone",
+      "downloadAll": {
+        "path": "files/16/lesson-16-all.zip",
+        "download": "מפגש 16 - כל הקבצים.zip",
+        "size": "57KB"
+      },
+      "groups": [
+        {
+          "title": "דף תרגול",
+          "files": [
+            {
+              "name": "דף תרגול למשתתף",
+              "desc": "שלושת התרגילים, ארבע שאלות הבדיקה, שש הבדיקות לפני פרסום ומשימה לבית",
+              "path": "files/16/05-worksheet.docx",
+              "download": "05 - דף תרגול למשתתף - מפגש 16.docx",
+              "type": "DOCX",
+              "size": "13KB"
+            }
+          ]
+        },
+        {
+          "title": "חומר הגלם",
+          "files": [
+            {
+              "name": "תיק רקע לתרגול",
+              "desc": "תרחיש בדיוני: ההרשמה למחזור ינואר של ״יחד בקהילה״. כל העובדות לפוסטים",
+              "path": "files/16/01-background-brief.docx",
+              "download": "01 - תיק רקע לתרגול - יחד בקהילה.docx",
+              "type": "DOCX",
+              "size": "13KB"
+            },
+            {
+              "name": "ספריית פרומפטים",
+              "desc": "שבעה פרומפטים להעתקה, ל-ChatGPT, ל-Claude ול-Gemini",
+              "path": "files/16/03-prompt-library.docx",
+              "download": "03 - ספריית פרומפטים - מפגש 16.docx",
+              "type": "DOCX",
+              "size": "13KB"
+            }
+          ]
+        },
+        {
+          "title": "תרגיל 1 · כרטיס קהל ומסר",
+          "files": [
+            {
+              "name": "כרטיס קהל ומסר",
+              "desc": "טופס של חמש שאלות ומשפט מסר, עם דוגמה מלאה",
+              "path": "files/16/02-audience-card.docx",
+              "download": "02 - כרטיס קהל ומסר.docx",
+              "type": "DOCX",
+              "size": "12KB"
+            }
+          ]
+        },
+        {
+          "title": "תרגיל 3 · תוכנית תוכן שבועית",
+          "files": [
+            {
+              "name": "תבנית תוכנית תוכן שבועית",
+              "desc": "קובץ Excel עם רשימות נפתחות, שבוע לדוגמה ושש בדיקות לפני פרסום. נפתח גם ב-Google Sheets",
+              "path": "files/16/04-weekly-content-plan.xlsx",
+              "download": "04 - תבנית תוכנית תוכן שבועית.xlsx",
+              "type": "XLSX",
+              "size": "13KB"
+            }
+          ]
+        }
+      ],
+      "heroImage": "assets/lessons/16-hero.jpg",
+      "cardImage": "assets/lessons/16-card.jpg"
     }
   ]
 }
